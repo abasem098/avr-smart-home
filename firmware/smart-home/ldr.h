@@ -1,0 +1,33 @@
+ /******************************************************************************
+ * Module: LDR
+ *
+ * File Name: ldr.h
+ *
+ * Description: Header file for LDR
+ *******************************************************************************/
+
+#ifndef LDR_H_
+#define LDR_H_
+
+#include "std_types.h"
+#include "gpio.h"
+
+#define LDR_SENSOR_CHANNEL_ID 0
+#define LDR_SENSOR_MAX_VOLT_VALUE 2.56f
+#define LDR_SENSOR_PORT_ID PORTA_ID
+#define LDR_SENSOR_PIN_ID PIN0_ID
+#define LDR_SENSOR_MAX_LIGHT_INTENSITY 100
+/*
+ * This represents the maximum voltage output of the LDR sensor when exposed to the
+lowest possible light intensity (darkness). In a voltage divider circuit, the LDR's resistance
+decreases with increasing light, resulting in maximum voltage in darkness. This value
+may vary based on the circuit configuration.
+ * */
+
+
+void LDR_init(void);
+uint16 LDR_getLightIntensity(void);
+
+
+
+#endif /* LDR_H_ */

@@ -1,0 +1,7 @@
+Debug/
+Release/
+__pycache__/
+*.workspace
+*.pdsbak
+Project Backups/
+/technical-review.md
