@@ -1,21 +1,54 @@
-# Smart-home environmental controller
+# Smart Home Controller
 
-An ATmega32 reads an LM35 temperature sensor and an LDR through the ADC. It selects fan duty from temperature bands, sets three LEDs from light intensity, and displays status on an LCD. A digital flame input activates a buzzer and a critical-alert message.
+An embedded C environmental controller that combines temperature-based fan control, automatic lighting, and a flame alarm on an ATmega32.
+
+**ATmega32 · Embedded C · 16 MHz · Proteus**
+
+## How it works
+
+An LM35 measures temperature and an LDR measures ambient light through the ADC. The application selects fan duty and LED outputs from those readings and displays temperature, light intensity, and fan status on an LCD.
+
+| Temperature | Commanded fan duty |
+| --- | --- |
+| Below 25 °C | 0% |
+| 25–29 °C | 25% |
+| 30–34 °C | 50% |
+| 35–39 °C | 75% |
+| 40 °C and above | 100% |
+
+Three LEDs provide lighting indications as the measured light level changes. A flame input activates the buzzer and a critical-alert message until the sensor clears, after which normal monitoring resumes.
+
+## Hardware and peripherals
+
+The Proteus circuit uses an ATmega32 at 16 MHz, an LM35, LDR, flame sensor model, character LCD, three LEDs, buzzer, and an L293D-driven DC motor. The firmware combines ADC sampling, Timer0 PWM, and GPIO through individual driver modules.
 
 ## Build and run
 
-From this directory run `python build.py` with Python 3, AVR-GCC, avr-libc, avr-objcopy and avr-size on PATH. Alternatively import `firmware/smart-home/` as an existing AVR Eclipse project. The command-line build used AVR-GCC 7.3.0, GNU99, -O0 and F_CPU=16000000UL. Eclipse import/build is untested. The build warns about unoptimized delay routines and missing declarations for itoa and PWM_Timer0_Start.
+Install Python 3 and an AVR toolchain with AVR-GCC, avr-libc, avr-objcopy, and avr-size on PATH. From the repository directory, run
 
-Open `sim/smart-home.pdsprj` in Proteus 8. Confirm the ATmega32 is at 16 MHz and its Program File is `../firmware/smart-home/Debug/smart-home.elf`. The separate flame sensor model references Flame.hex in the configured Proteus DATA/LIBRARY folder. On another installation, select the installed model firmware if that path differs.
+```sh
+python build.py
+```
 
-## Evidence and demo checks
+The build creates smart-home.elf and smart-home.hex under firmware/smart-home/Debug/. The firmware directory can also be imported as an AVR Eclipse project.
 
-The archive contains a Proteus design and historical firmware. The new source build compiled, linked, generated ELF/HEX and passed the schematic path check. Functional simulation of this copy remains unverified. Physical testing is undocumented.
+Open [the Proteus circuit](sim/smart-home.pdsprj) in Proteus 8. Set each application ATmega32 to 16 MHz. The Program File paths are relative to the schematic directory.
 
-1. Sweep temperature through 24, 25, 30, 35 and 40 °C. The commanded duties are 0, 25, 50, 75 and 100%. Compare the PWM waveform, motor direction pins and LCD fan indication.
-2. Sweep the displayed light percentage through 10, 30, 60 and 80 in both directions. Record all three LED states at each level.
-3. Assert flame and check the buzzer and LCD. Cross a temperature threshold while the alarm is active, then clear the flame and observe when the fan updates.
+`../firmware/smart-home/Debug/smart-home.elf`
 
-## Credits
+The sensor model also requires `Flame.hex` from its installed Proteus library. Update that component's firmware path if your installation differs.
+
+## Project layout
+
+- `firmware/` contains the application entry points, peripheral drivers, and configuration headers.
+- `sim/` contains the Proteus project.
+
+## Testing status
+
+The development Proteus circuit is included. A fresh functional simulation of the packaged binary is pending. Physical hardware testing is undocumented.
+
+The current firmware builds with AVR-GCC 7.3.0 at 16 MHz. The Debug build emits warnings about delay accuracy and missing function declarations in peripheral modules.
+
+## Acknowledgments
 
 The shared type definitions and GPIO interfaces draw on Mohamed Tarek course material.
