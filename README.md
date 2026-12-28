@@ -48,7 +48,3 @@ The sensor model also requires `Flame.hex` from its installed Proteus library. U
 The development Proteus circuit is included. A fresh functional simulation of the packaged binary is pending. Physical hardware testing is undocumented.
 
 The current firmware builds with AVR-GCC 7.3.0 at 16 MHz. The Debug build emits warnings about delay accuracy and missing function declarations in peripheral modules.
-
-## Acknowledgments
-
-The shared type definitions and GPIO interfaces draw on Mohamed Tarek course material.
